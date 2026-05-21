@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Engayub Portfolio.com | Creative Digital Engineer</title>
+
+    <!-- Tailwind + Fonts -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+
+    <style>
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: #070b14;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* custom glassmorphism + glow */
+        .glass {
+            background: rgba(15, 25, 35, 0.55);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(0, 229, 255, 0.2);
+            transition: all 0.25s ease;
+        }
+
+        .glass-card {
+            background: rgba(10, 20, 30, 0.65);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(0, 229, 255, 0.2);
+        }
+
+        .glow {
+            box-shadow: 0 0 18px rgba(0, 229, 255, 0.35);
+        }
+
+        .hero-bg {
+            background:
+                radial-gradient(circle at 10% 20%, rgba(0, 229, 255, 0.2), transparent 35%),
+                radial-gradient(circle at 90% 70%, rgba(0, 229, 255, 0.08), transparent 40%),
+                #070b14;
+        }
+
+        .service-card {
+            transition: all 0.35s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            border: 1px solid rgba(0, 229, 255, 0.1);
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            border-color: #00e5ff;
+            background: rgba(0, 229, 255, 0.05);
+            box-shadow: 0 20px 30px -12px rgba(0, 229, 255, 0.2);
+        }
+
+        .portfolio-card {
+            transition: transform 0.3s ease, border-color 0.2s, box-shadow 0.3s;
+            border: 1px solid rgba(0, 229, 255, 0.15);
+        }
+
+        .portfolio-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(0, 229, 255, 0.6);
+            box-shadow: 0 20px 28px -12px rgba(0, 229, 255, 0.2);
+        }
+
+        .portfolio-card:hover .portfolio-icon {
+            transform: scale(1.03);
+            filter: drop-shadow(0 0 10px rgba(0, 229, 255, 0.6));
+        }
+
+        .portfolio-icon {
+            transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+
+        .ticker {
+            animation: ticker 22s linear infinite;
+            display: inline-flex;
+            width: max-content;
+        }
+
+        @keyframes ticker {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* form focus */
+        input:focus,
+        select:focus,
+        textarea:focus {
+            box-shadow: 0 0 0 2px rgba(0, 229, 255, 0.4);
+        }
+
+        /* custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #00e5ff;
+            border-radius: 12px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR / fixed glass -->
+    <header class="fixed top-0 left-0 w-full z-50 glass border-b border-white/10 backdrop-blur-xl">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+            <a href="#home" class="text-2xl md:text-3xl font-black tracking-tight">
+                Engayub <span class="text-cyan-400">Portfolio.com</span>
+            </a>
+            <nav class="hidden md:flex items-center gap-9 text-sm font-semibold">
+                <a href="#home" class="hover:text-cyan-400 transition duration-300">Home</a>
+                <a href="#about" class="hover:text-cyan-400 transition duration-300">About</a>
+                <a href="#services" class="hover:text-cyan-400 transition duration-300">Services</a>
+                <a href="#portfolio" class="hover:text-cyan-400 transition duration-300">Portfolio</a>
+                <a href="#contact" class="hover:text-cyan-400 transition duration-300">Contact</a>
+            </nav>
+            <a href="#contact"
+                class="bg-cyan-400 text-black px-5 py-2.5 rounded-xl font-extrabold text-sm hover:scale-105 transition-all glow shadow-lg">
+                JOIN ME
+            </a>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="home" class="hero-bg min-h-screen flex items-center pt-28 md:pt-32">
+        <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-12 items-center">
+            <div>
+                <span
+                    class="glass px-4 py-2 rounded-full text-cyan-300 text-xs md:text-sm font-semibold inline-block mb-6 backdrop-blur-md">
+                    ✨ Available For Freelance Projects
+                </span>
+                <h2 class="text-5xl md:text-7xl font-extrabold leading-[1.2] tracking-tight mb-6">
+                    Creative <span class="text-cyan-400">Developer</span><br>& Digital Engineer.
+                </h2>
+                <p class="text-slate-300 text-lg leading-relaxed mb-8 max-w-2xl">
+                    I'm <span class="text-cyan-300 font-semibold">Ayubabdi</span> — Web Developer, Graphic Designer,
+                    Video Editor & Digital Branding expert. I craft modern, high-performance websites and powerful
+                    visual identities.
+                </p>
+                <div class="flex flex-wrap gap-5">
+                    <a href="#portfolio"
+                        class="bg-cyan-400 text-black font-bold px-8 py-3.5 rounded-xl hover:scale-105 transition-all glow shadow-2xl">
+                        Explore Work
+                    </a>
+                    <a href="#contact"
+                        class="glass px-8 py-3.5 rounded-xl font-semibold hover:border-cyan-400 hover:text-cyan-300 transition-all">
+                        Hire Me
+                    </a>
+                </div>
+                <div class="mt-16 overflow-hidden border-y border-white/15 py-4">
+                    <div class="flex whitespace-nowrap">
+                        <div class="ticker flex gap-12 text-cyan-300 text-sm font-bold uppercase tracking-wide">
+                            <span>💻 Web Development</span><span>🎬 Video Editing</span><span>🎨 Graphic Design</span>
+                            <span>📈 UI/UX Design</span><span>🚀 Freelancer</span><span>📊 Digital Marketing</span>
+                            <span>💎 Forex & Crypto</span><span>⚡ Modern Branding</span>
+                            <span>💻 Web Development</span><span>🎬 Video Editing</span><span>🎨 Graphic Design</span>
+                            <span>📈 UI/UX Design</span><span>🚀 Freelancer</span><span>📊 Digital Marketing</span>
+                            <span>💎 Forex & Crypto</span><span>⚡ Modern Branding</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="relative">
+                <div class="absolute -inset-6 bg-cyan-400/20 blur-3xl rounded-full"></div>
+                <div class="glass p-3 rounded-[2rem] relative overflow-hidden">
+                    <img src="ayubabdi0.1.jpg" class="w-[85%] mx-auto rounded-[24px] h-[560px] object-contain"
+                        alt="Ayubabdi" />
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION with TikTok Icon and Centered Let's Work Together Button -->
+    <section id="about" class="py-28">
+        <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center">
+            <div>
+                <img src="ayubabdi0.1.jpg" class="rounded-3xl w-full h-[580px] object-cover glass shadow-2xl"
+                    alt="engayub portfolio" />
+            </div>
+            <div>
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="text-cyan-400 uppercase tracking-[5px] text-sm font-bold">About Me</span>
+                    <!-- TikTok Icon added here (small glass icon) -->
+                    <a href="https://www.tiktok.com/@engayub12" target="_blank"
+                        class="glass p-1.5 rounded-full hover:text-cyan-400 hover:border-cyan-400 transition-all duration-300 flex items-center justify-center group">
+                        <span
+                            class="material-symbols-outlined text-cyan-300 text-base group-hover:text-cyan-400">smart_display</span>
+                    </a>
+                    <a href="https://www.tiktok.com/@egn.ayub" target="_blank"
+                        class="glass p-1.5 rounded-full hover:text-cyan-400 hover:border-cyan-400 transition-all duration-300 flex items-center justify-center group">
+                        <span
+                            class="material-symbols-outlined text-cyan-300 text-base group-hover:text-cyan-400">smart_display</span>
+                    </a>
+                </div>
+                <h3 class="text-5xl font-black mt-2 mb-8 leading-tight">
+                    Passionate About Creating Modern Digital Experiences.
+                </h3>
+                <p class="text-slate-300 leading-8 text-lg mb-8">
+                    I am Eng Ayub — a passionate digital professional with over 3 years of experience in the online
+                    industry. I specialize in Video Editing, Graphic Design, Digital Marketing, Web Development, Forex
+                    Trading, and Cryptocurrency.
+
+                    I create modern and creative digital solutions that help businesses and individuals grow online. My
+                    focus is on delivering high-quality work, professional designs, engaging videos, and responsive
+                    websites that leave a strong impression.
+
+                    I am dedicated to continuous learning, innovation, and providing reliable services that bring real
+                    value to clients. My goal is to turn ideas into powerful digital experiences with creativity and
+                    professionalism.
+                </p>
+                <div class="grid sm:grid-cols-2 gap-6 mb-10">
+                    <div class="glass rounded-2xl p-6">
+                        <h4 class="text-4xl font-black text-cyan-400">50+</h4>
+                        <p class="text-slate-300 mt-2 font-medium">Completed Projects</p>
+                    </div>
+                    <div class="glass rounded-2xl p-6">
+                        <h4 class="text-4xl font-black text-cyan-400">3+</h4>
+                        <p class="text-slate-300 mt-2 font-medium">Years Experience</p>
+                    </div>
+                </div>
+                <!-- Centered Let's Work Together button using flex justify-center -->
+                <div class="flex justify-center md:justify-start">
+                    <a href="#contact"
+                        class="inline-block bg-cyan-400 text-black px-8 py-4 rounded-2xl font-bold hover:scale-105 transition-all shadow-xl text-center">
+                        Let's Work Together
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES SECTION -->
+    <section id="services" class="py-28 bg-white/[0.02]">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-3xl mx-auto mb-20">
+                <span class="text-cyan-400 uppercase tracking-[4px] text-sm font-bold">Services</span>
+                <h3 class="text-5xl font-black mt-5 mb-6">
+                    What I Can Do For You
+                </h3>
+                <p class="text-slate-400 text-lg leading-8">
+                    Professional digital solutions designed to elevate your online presence and business growth.
+                </p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="service-card glass rounded-3xl p-8 transition duration-500">
+                    <span class="material-symbols-outlined text-cyan-400 text-5xl mb-6">terminal</span>
+                    <h4 class="text-2xl font-bold mb-4">Web Development</h4>
+                    <p class="text-slate-400 leading-7">
+                        Responsive modern websites built using HTML, CSS, JavaScript and Tailwind CSS.
+                    </p>
+                </div>
+                <div class="service-card glass rounded-3xl p-8 transition duration-500">
+                    <span class="material-symbols-outlined text-cyan-400 text-5xl mb-6">palette</span>
+                    <h4 class="text-2xl font-bold mb-4">Graphic Design</h4>
+                    <p class="text-slate-400 leading-7">
+                        Modern branding, social media posts, logos and premium visual design.
+                    </p>
+                </div>
+                <div class="service-card glass rounded-3xl p-8 transition duration-500">
+                    <span class="material-symbols-outlined text-cyan-400 text-5xl mb-6">movie</span>
+                    <h4 class="text-2xl font-bold mb-4">Video Editing</h4>
+                    <p class="text-slate-400 leading-7">
+                        Cinematic editing, reels, YouTube videos and commercial content creation.
+                    </p>
+                </div>
+                <div class="service-card glass rounded-3xl p-8 transition duration-500">
+                    <span class="material-symbols-outlined text-cyan-400 text-5xl mb-6">campaign</span>
+                    <h4 class="text-2xl font-bold mb-4">Digital Marketing</h4>
+                    <p class="text-slate-400 leading-7">
+                        Brand strategy, audience growth and professional online marketing solutions.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PORTFOLIO SECTION - balanced showcase -->
+    <section id="portfolio" class="py-28">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col lg:flex-row items-end justify-between gap-8 mb-20">
+                <div>
+                    <span class="text-cyan-400 uppercase tracking-[4px] text-sm font-bold">Portfolio</span>
+                    <h3 class="text-5xl font-black mt-5">
+                        My Professional Showcase
+                    </h3>
+                </div>
+                <p class="text-slate-400 max-w-xl leading-8 text-lg">
+                    High-quality work across web, design, video, marketing, and trading strategies.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Video Editing -->
+                <div class="portfolio-card glass rounded-3xl overflow-hidden transition-all duration-300">
+                    <div
+                        class="overflow-hidden bg-gradient-to-br from-cyan-500/15 to-slate-900/80 flex items-center justify-center h-56">
+                        <span class="material-symbols-outlined text-cyan-400 portfolio-icon text-6xl">movie</span>
+                    </div>
+                    <div class="p-6">
+                        <h4 class="text-2xl font-bold mb-2">Video Editing</h4>
+                        <p class="text-slate-400 leading-6">Cinematic editing, YouTube videos, reels & commercial
+                            content.</p>
+                    </div>
+                </div>
+
+                <!-- Graphic Design -->
+                <div class="portfolio-card glass rounded-3xl overflow-hidden transition-all duration-300">
+                    <div
+                        class="overflow-hidden bg-gradient-to-br from-cyan-500/15 to-slate-900/80 flex items-center justify-center h-56">
+                        <span class="material-symbols-outlined text-cyan-400 portfolio-icon text-6xl">palette</span>
+                    </div>
+                    <div class="p-6">
+                        <h4 class="text-2xl font-bold mb-2">Graphic Design</h4>
+                        <p class="text-slate-400 leading-6">Branding, logos, posters, social media visuals & identity.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Web Development -->
+                <div class="portfolio-card glass rounded-3xl overflow-hidden transition-all duration-300">
+                    <div
+                        class="overflow-hidden bg-gradient-to-br from-cyan-500/15 to-slate-900/80 flex items-center justify-center h-56">
+                        <span class="material-symbols-outlined text-cyan-400 portfolio-icon text-6xl">code</span>
+                    </div>
+                    <div class="p-6">
+                        <h4 class="text-2xl font-bold mb-2">Web Development</h4>
+                        <p class="text-slate-400 leading-6">Modern responsive websites with premium UI/UX & fast
+                            performance.</p>
+                    </div>
+                </div>
+
+                <!-- Digital Marketing -->
+                <div class="portfolio-card glass rounded-3xl overflow-hidden transition-all duration-300">
+                    <div
+                        class="overflow-hidden bg-gradient-to-br from-cyan-500/15 to-slate-900/80 flex items-center justify-center h-56">
+                        <span class="material-symbols-outlined text-cyan-400 portfolio-icon text-6xl">campaign</span>
+                    </div>
+                    <div class="p-6">
+                        <h4 class="text-2xl font-bold mb-2">Digital Marketing</h4>
+                        <p class="text-slate-400 leading-6">Online strategies, brand growth, audience engagement &
+                            reach.</p>
+                    </div>
+                </div>
+
+                <!-- Forex Trading -->
+                <div class="portfolio-card glass rounded-3xl overflow-hidden transition-all duration-300">
+                    <div
+                        class="overflow-hidden bg-gradient-to-br from-cyan-500/15 to-slate-900/80 flex items-center justify-center h-56">
+                        <span class="material-symbols-outlined text-cyan-400 portfolio-icon text-6xl">trending_up</span>
+                    </div>
+                    <div class="p-6">
+                        <h4 class="text-2xl font-bold mb-2">Forex Trading</h4>
+                        <p class="text-slate-400 leading-6">Market analysis, trading systems & smart risk management.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Crypto Trading -->
+                <div class="portfolio-card glass rounded-3xl overflow-hidden transition-all duration-300">
+                    <div
+                        class="overflow-hidden bg-gradient-to-br from-cyan-500/15 to-slate-900/80 flex items-center justify-center h-56">
+                        <span
+                            class="material-symbols-outlined text-cyan-400 portfolio-icon text-6xl">currency_bitcoin</span>
+                    </div>
+                    <div class="p-6">
+                        <h4 class="text-2xl font-bold mb-2">Crypto Trading</h4>
+                        <p class="text-slate-400 leading-6">Digital asset strategies, market research & investment
+                            insights.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="py-28 bg-white/[0.02]">
+        <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16">
+            <div>
+                <span class="text-cyan-400 uppercase tracking-[4px] text-sm font-bold">Contact</span>
+                <h3 class="text-5xl font-black mt-5 mb-8 leading-tight">
+                    Let's Build Something Amazing.
+                </h3>
+                <p class="text-slate-400 text-lg leading-8 mb-10">
+                    Ready to start your next project? Contact me and I will respond within 24 hours.
+                </p>
+                <div class="space-y-6">
+                    <div class="glass p-6 rounded-2xl flex items-center gap-5">
+                        <span class="material-symbols-outlined text-cyan-400 text-4xl">mail</span>
+                        <div>
+                            <p class="text-slate-400 text-sm">Email</p>
+                            <h4 class="text-xl font-bold">ayubabdiwahaab@gmail.com</h4>
+                        </div>
+                    </div>
+                    <div class="glass p-6 rounded-2xl flex items-center gap-5">
+                        <span class="material-symbols-outlined text-cyan-400 text-4xl">call</span>
+                        <div>
+                            <p class="text-slate-400 text-sm">Phone</p>
+                            <h4 class="text-xl font-bold">+252 61 3877141</h4>
+                        </div>
+                    </div>
+                    <div class="glass p-6 rounded-2xl flex items-center gap-5">
+                        <span class="material-symbols-outlined text-cyan-400 text-4xl">payments</span>
+                        <div>
+                            <p class="text-slate-400 text-sm">Payment Methods</p>
+                            <h4 class="text-xl font-bold">EVC Plus • Crypto</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass p-8 rounded-3xl">
+                <form class="space-y-6">
+                    <div>
+                        <label class="block mb-3 text-sm text-slate-300">Full Name</label>
+                        <input type="text" placeholder="Your Name"
+                            class="w-full bg-black/30 border border-white/10 rounded-2xl px-5 py-4 outline-none focus:border-cyan-400 transition">
+                    </div>
+                    <div>
+                        <label class="block mb-3 text-sm text-slate-300">Email</label>
+                        <input type="email" placeholder="your@email.com"
+                            class="w-full bg-black/30 border border-white/10 rounded-2xl px-5 py-4 outline-none focus:border-cyan-400 transition">
+                    </div>
+                    <div>
+                        <label class="block mb-3 text-sm text-slate-300">Service</label>
+                        <select
+                            class="w-full bg-black/30 border border-white/10 rounded-2xl px-5 py-4 outline-none focus:border-cyan-400 transition">
+                            <option>Web Development</option>
+                            <option>Graphic Design</option>
+                            <option>Video Editing</option>
+                            <option>Digital Marketing</option>
+                            <option>Forex / Crypto Consulting</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block mb-3 text-sm text-slate-300">Message</label>
+                        <textarea rows="6" placeholder="Tell me about your project..."
+                            class="w-full bg-black/30 border border-white/10 rounded-2xl px-5 py-4 outline-none focus:border-cyan-400 transition resize-none"></textarea>
+                    </div>
+                    <button
+                        class="w-full bg-cyan-400 text-black font-extrabold py-4 rounded-2xl hover:scale-[1.02] transition-all glow">
+                        Send Message
+                    </button>
+                    <p class="text-center text-slate-400 text-sm">
+                        You will receive a response within 24 hours.
+                    </p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER with TikTok Links -->
+    <footer class="border-t border-white/10 py-10">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-6">
+            <!-- Left side branding -->
+            <div>
+                <h4 class="text-2xl font-black tracking-tight">
+                    Engayub <span class="text-cyan-400">Portfolio.com</span>
+                </h4>
+                <p class="text-slate-500 mt-2 text-sm">
+                    © 2026 All Rights Reserved.
+                </p>
+            </div>
+
+            <!-- SOCIAL LINKS: TikTok glass buttons -->
+            <div class="flex flex-wrap items-center gap-4">
+                <!-- TikTok 1: @engayub12 -->
+                <a href="https://www.tiktok.com/@engayub12" target="_blank"
+                    class="glass px-5 py-3 rounded-xl hover:text-cyan-400 hover:border-cyan-400 transition-all duration-300 flex items-center gap-2 text-sm font-medium">
+                    <span class="material-symbols-outlined text-cyan-300 text-xl">
+                        smart_display
+                    </span>
+                    @engayub12
+                </a>
+
+                <!-- TikTok 2: @egn.ayub -->
+                <a href="https://www.tiktok.com/@egn.ayub" target="_blank"
+                    class="glass px-5 py-3 rounded-xl hover:text-cyan-400 hover:border-cyan-400 transition-all duration-300 flex items-center gap-2 text-sm font-medium">
+                    <span class="material-symbols-outlined text-cyan-300 text-xl">
+                        smart_display
+                    </span>
+                    @egn.ayub
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        (function () {
+            // Ensure all portfolio icons maintain consistent clean size (text-6xl perfect)
+            const portfolioIcons = document.querySelectorAll('.portfolio-card .portfolio-icon');
+            portfolioIcons.forEach(icon => {
+                if (icon.classList.contains('text-7xl')) {
+                    icon.classList.remove('text-7xl');
+                    icon.classList.add('text-6xl');
+                }
+                if (icon.classList.contains('text-8xl')) {
+                    icon.classList.remove('text-8xl');
+                    icon.classList.add('text-6xl');
+                }
+                if (!icon.classList.contains('text-6xl')) {
+                    icon.style.fontSize = '3rem';
+                }
+            });
+            const allPortfolioSymbols = document.querySelectorAll('.portfolio-card .material-symbols-outlined');
+            allPortfolioSymbols.forEach(sym => {
+                if (!sym.classList.contains('text-6xl')) {
+                    sym.classList.add('text-6xl');
+                }
+                if (sym.style.fontSize && parseInt(sym.style.fontSize) > 56) {
+                    sym.style.fontSize = '3rem';
+                }
+            });
+        })();
+    </script>
+</body>
+
+</html>
